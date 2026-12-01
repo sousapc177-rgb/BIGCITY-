@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q BankHeist*.zip
+      - run: sed -i 's/khronos.opengl.GL10/khronos.opengles.GL10/' BankHeist/app/src/main/java/com/example/bankheist/Game.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
